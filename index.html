@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Creative Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #FFD700;
+            /* Yellow */
+            --secondary-color: #000000;
+            /* Black */
+            --accent-color: #1a1a1a;
+            /* Light Black */
+            --text-color: #ffffff;
+            --dashboard-bg: #0f0f0f;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Dashboard Navigation */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--accent-color);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(255, 215, 0, 0.1);
+            z-index: 100;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 1.2rem;
+        }
+
+        .profile h2 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile p {
+            color: #ccc;
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .nav-links li {
+            margin-bottom: 1.2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            font-weight: 500;
+            display: block;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: rgba(255, 215, 0, 0.1);
+            color: var(--primary-color);
+        }
+
+        .nav-links i {
+            margin-right: 10px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        /* Welcome message */
+        .welcome-message {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-message h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-message p {
+            font-size: 1.8rem;
+            max-width: 800px;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 1rem 2.5rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-color);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        /* Skills section */
+        .skills-section {
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .skill-card {
+            background-color: var(--accent-color);
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .skill-icon {
+            font-size: 4.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card p {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        /* Contact section */
+        .contact-section {
+            padding: 5rem 0;
+            text-align: center;
+            background-color: var(--accent-color);
+            border-radius: 15px;
+            margin: 2rem 0;
+            padding: 3rem;
+        }
+
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background-color: #111;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        /* Messages popup */
+        .message-popup {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(150%);
+            transition: transform 0.5s;
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .message-popup.show {
+            transform: translateY(0);
+        }
+
+        .message-popup h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Messages page */
+        .messages-page {
+            background-color: var(--accent-color);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+        }
+
+        .messages-container {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid var(--primary-color);
+        }
+
+        .messages-container h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .message {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .message h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .message-date {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Mission section */
+        .mission-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(to right, #000, #1a1a1a);
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 2px solid var(--primary-color);
+        }
+
+        .mission-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .mission-content p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Logo section */
+        .logo-section {
+            text-align: center;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: inline-block;
+            padding: 1rem 2rem;
+            border: 3px solid var(--primary-color);
+            border-radius: 15px;
+            margin: 1rem 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* My Mission Page */
+        .my-mission-page {
+            padding: 2rem;
+        }
+
+        .mission-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+        }
+
+        .mission-header h2 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .mission-header p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mission-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .mission-card {
+            background-color: var(--accent-color);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .mission-card i {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .mission-card p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .mission-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(to bottom right, #1a1a1a, #000);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--primary-color);
+        }
+
+        .stat-box h3 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: #ccc;
+            font-size: 1.2rem;
+        }
+
+        /* User Messages Page */
+        .user-messages-page {
+            padding: 2rem;
+        }
+
+        .messages-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .messages-header h2 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .messages-header p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .message-form-container {
+            background-color: var(--accent-color);
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            border: 2px solid var(--primary-color);
+        }
+
+        .message-form-container h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .user-messages-list {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid var(--primary-color);
+        }
+
+        .user-messages-list h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .user-message {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .user-message h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .user-message-date {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .user-message p {
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1.5rem;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .nav-links li {
+                margin-bottom: 0;
+            }
+
+            .nav-links a {
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .welcome-message h1 {
+                font-size: 3rem;
+            }
+
+            .welcome-message p {
+                font-size: 1.3rem;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .mission-content p {
+                font-size: 1.2rem;
+            }
+
+            .mission-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .mission-header p {
+                font-size: 1.2rem;
+            }
+
+            .mission-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="profile">
+                <img src="cea77ada-57e6-4843-8694-247f1e01bf48.jpg"
+                    alt="Profile Photo" class="profile-img">
+                <h2>أبو النايض</h2>
+                <p>مطور برمجيات متكامل</p>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-page="home-page"><i class="fas fa-home"></i>
+                        الرئيسية</a></li>
+                <li><a href="#skills" class="nav-link" data-page="skills-page"><i class="fas fa-code"></i> المهارات</a>
+                </li>
+                <li><a href="#projects" class="nav-link" data-page="projects-page"><i class="fas fa-briefcase"></i>
+                        المشاريع</a></li>
+                <li><a href="#my-mission" class="nav-link" data-page="my-mission-page"><i class="fas fa-bullseye"></i>
+                        مهمتي</a></li>
+                <li><a href="#contact" class="nav-link" data-page="contact-page"><i class="fas fa-envelope"></i> اتصل
+                        بي</a></li>
+                <li><a href="#user-messages" class="nav-link" data-page="user-messages-page"><i
+                            class="fas fa-comments"></i> رسائلك</a></li>
+            </ul>
+
+            <div class="logo-section">
+                <div class="logo">DEV&lt;&gt;SOLUTIONS</div>
+                <p>تطوير وتصميم الويب</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Page -->
+            <div id="home-page" class="page active">
+                <section class="welcome-message">
+                    <h1>مرحباً بكم في portfolio</h1>
+                    <p>أنا مطور برمجيات شغوف يحب إنشاء تجارب رقمية مذهلة</p>
+                    <a href="#contact" class="cta-button">اتصل بي</a>
+                </section>
+            </div>
+
+            <!-- Skills Page -->
+            <div id="skills-page" class="page">
+                <section class="skills-section">
+                    <h2 class="section-title">المهارات التقنية</h2>
+                    <div class="skills-container">
+                        <div class="skill-card">
+                            <i class="fab fa-html5 skill-icon"></i>
+                            <h3>HTML5</h3>
+                            <p>هيكلة صفحات الويب بأحدث معايير HTML5</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fab fa-css3-alt skill-icon"></i>
+                            <h3>CSS3</h3>
+                            <p>تصميم وتنسيق صفحات الويب بتقنيات CSS3 الحديثة</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fab fa-js skill-icon"></i>
+                            <h3>JavaScript</h3>
+                            <p>إضافة التفاعلية والديناميكية إلى مواقع الويب</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fab fa-react skill-icon"></i>
+                            <h3>React</h3>
+                            <p>بناء تطبيقات ويب تفاعلية باستخدام مكتبة React</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fab fa-python skill-icon"></i>
+                            <h3>Python</h3>
+                            <p>تطوير تطبيقات الخلفية وتحليل البيانات</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fas fa-database skill-icon"></i>
+                            <h3>SQL</h3>
+                            <p>تصميم وإدارة قواعد البيانات SQL</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- My Mission Page -->
+            <div id="my-mission-page" class="page">
+                <div class="my-mission-page">
+                    <div class="mission-header">
+                        <h2>مهمتي ورؤيتي</h2>
+                        <p>أسعى لتحقيق التميز التقني وبناء حلول رقمية مبتكرة تلبي احتياجات العصر</p>
+                    </div>
+
+                    <div class="mission-cards">
+                        <div class="mission-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>الابتكار</h3>
+                            <p>أعمل على تقديم أفكار وحلول مبتكرة تجمع بين الجماليات والوظائف التقنية المتطورة</p>
+                        </div>
+                        <div class="mission-card">
+                            <i class="fas fa-users"></i>
+                            <h3>التعاون</h3>
+                            <p>أؤمن بقوة العمل الجماعي وأسعى لبناء شراكات استراتيجية مع العملاء والزملاء</p>
+                        </div>
+                        <div class="mission-card">
+                            <i class="fas fa-rocket"></i>
+                            <h3>التطوير</h3>
+                            <p>أتعهد بالتطوير المستمر لمهاراتي وتقديم أحدث التقنيات في كل مشروع</p>
+                        </div>
+                    </div>
+
+                    <div class="mission-stats">
+                        <div class="stat-box">
+                            <h3>50+</h3>
+                            <p>مشروع مكتمل</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>35+</h3>
+                            <p>عميل راضي</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>5+</h3>
+                            <p>سنوات خبرة</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>15+</h3>
+                            <p>تقنية متقنة</p>
+                        </div>
+                    </div>
+
+                    <div class="mission-content">
+                        <h2 class="section-title">كيف أنفذ مهمتي</h2>
+                        <p>أتبع منهجية متكاملة تبدأ بفهم متطلبات العميل وتحليلها بدقة، ثم التصميم والإبداع، يليها
+                            التنفيذ التقني الدقيق، وأخيراً المراجعة والاختبار للتأكد من جودة المنتج النهائي.</p>
+                        <p>أحرص على استخدام أحدث التقنيات وأفضل الممارسات في مجال تطوير البرمجيات لضمان تقديم حلول
+                            متكاملة وقابلة للتطوير وسهلة الصيانة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Page -->
+            <div id="contact-page" class="page">
+                <section class="contact-section">
+                    <h2 class="section-title">اتصل بي</h2>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- User Messages Page -->
+            <div id="user-messages-page" class="page">
+                <div class="user-messages-page">
+                    <div class="messages-header">
+                        <h2>رسائلك إليّ</h2>
+                        <p>هذه الصفحة تعرض الرسائل التي ترسلها إليّ من خلال نموذج الاتصال</p>
+                    </div>
+
+                    <div class="message-form-container">
+                        <h3>أرسل رسالة جديدة</h3>
+                        <form class="contact-form" id="user-message-form">
+                            <div class="form-group">
+                                <label for="user-name">اسمك</label>
+                                <input type="text" id="user-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-email">بريدك الإلكتروني</label>
+                                <input type="email" id="user-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-message">رسالتك</label>
+                                <textarea id="user-message" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                        </form>
+                    </div>
+
+                    <div class="user-messages-list">
+                        <h3>الرسائل المرسلة</h3>
+                        <div id="messages-container">
+                            <!-- Messages will be displayed here -->
+                            <p class="no-messages">لم يتم إرسال أي رسائل بعد.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Page -->
+            <div id="projects-page" class="page">
+                <section class="skills-section">
+                    <h2 class="section-title">مشاريعي</h2>
+                    <div class="skills-container">
+                        <div class="skill-card">
+                            <i class="fas fa-shopping-cart skill-icon"></i>
+                            <h3>منصة تجارة إلكترونية</h3>
+                            <p>متجر عبر الإنترنت بكامل مواصفاتاته مع دمج الدفع</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fas fa-mobile-alt skill-icon"></i>
+                            <h3>تطبيق اللياقة البدنية</h3>
+                            <p>تطبيق جوال لتتبع التمارين والتغذية</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fas fa-chart-line skill-icon"></i>
+                            <h3>لوحة تحليل البيانات</h3>
+                            <p>تصور البيانات في الوقت الحقيقي لمقاييس الأعمال</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Popup -->
+    <div class="message-popup" id="message-popup">
+        <h3>شكراً لك!</h3>
+        <p>تم استلام رسالتك بنجاح وسيتم الرد عليك قريباً.</p>
+    </div>
+
+    <script>
+        // Navigation between pages
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+                // Add active class to clicked link
+                this.classList.add('active');
+
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+
+                // Show the targeted page
+                const pageId = this.getAttribute('data-page');
+                document.getElementById(pageId).classList.add('active');
+
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // Show welcome message when form is submitted
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const popup = document.getElementById('message-popup');
+            popup.classList.add('show');
+
+            // Hide the message after 5 seconds
+            setTimeout(() => {
+                popup.classList.remove('show');
+            }, 5000);
+
+            // Clear the form
+            this.reset();
+        });
+
+        // User messages functionality
+        const userMessageForm = document.getElementById('user-message-form');
+        const messagesContainer = document.getElementById('messages-container');
+
+        // Load messages from local storage on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedMessages = localStorage.getItem('userMessages');
+            if (savedMessages) {
+                const messages = JSON.parse(savedMessages);
+                displayMessages(messages);
+            }
+        });
+
+        userMessageForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('user-name').value;
+            const email = document.getElementById('user-email').value;
+            const message = document.getElementById('user-message').value;
+
+            if (name && email && message) {
+                // Create message object
+                const messageObj = {
+                    name,
+                    email,
+                    message,
+                    date: new Date().toLocaleString()
+                };
+
+                // Save to local storage
+                let messages = [];
+                const savedMessages = localStorage.getItem('userMessages');
+                if (savedMessages) {
+                    messages = JSON.parse(savedMessages);
+                }
+                messages.push(messageObj);
+                localStorage.setItem('userMessages', JSON.stringify(messages));
+
+                // Display messages
+                displayMessages(messages);
+
+                // Show success message
+                const popup = document.getElementById('message-popup');
+                popup.querySelector('h3').textContent = 'تم الإرسال!';
+                popup.querySelector('p').textContent = 'تم حفظ رسالتك بنجاح.';
+                popup.classList.add('show');
+
+                // Hide the message after 5 seconds
+                setTimeout(() => {
+                    popup.classList.remove('show');
+                }, 5000);
+
+                // Clear the form
+                this.reset();
+            }
+        });
+
+        function displayMessages(messages) {
+            if (messages.length === 0) {
+                messagesContainer.innerHTML = '<p class="no-messages">لم يتم إرسال أي رسائل بعد.</p>';
+                return;
+            }
+
+            messagesContainer.innerHTML = '';
+            messages.reverse().forEach(msg => {
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('user-message');
+                messageElement.innerHTML = `
+                    <h4>${msg.name} <span class="user-message-date">${msg.date}</span></h4>
+                    <p><strong>البريد الإلكتروني:</strong> ${msg.email}</p>
+                    <p><strong>الرسالة:</strong> ${msg.message}</p>
+                `;
+                messagesContainer.appendChild(messageElement);
+            });
+        }
+    </script>
+</body>
+
+</html>

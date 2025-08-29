@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Messages | Portfolio Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #FFD700;
+            /* Yellow */
+            --secondary-color: #000000;
+            /* Black */
+            --accent-color: #1a1a1a;
+            /* Light Black */
+            --text-color: #ffffff;
+            --dashboard-bg: #0f0f0f;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--accent-color);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .page-title p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+
+        /* Messages Container */
+        .messages-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .messages-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .messages-header h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .messages-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .stat {
+            background-color: var(--accent-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Messages Grid */
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .message-card {
+            background: linear-gradient(to bottom, var(--accent-color), #000);
+            border-radius: 15px;
+            padding: 1.8rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .sender-info {
+            flex: 1;
+        }
+
+        .sender-name {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .sender-email {
+            font-size: 0.9rem;
+            color: #aaa;
+            word-break: break-all;
+        }
+
+        .message-date {
+            font-size: 0.85rem;
+            color: #777;
+            background-color: rgba(255, 215, 0, 0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .message-content {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .message-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        /* No Messages */
+        .no-messages {
+            text-align: center;
+            padding: 3rem;
+            grid-column: 1 / -1;
+        }
+
+        .no-messages i {
+            font-size: 4rem;
+            color: #444;
+            margin-bottom: 1.5rem;
+        }
+
+        .no-messages h3 {
+            font-size: 1.8rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .no-messages p {
+            color: #777;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background-color: var(--accent-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .filter-section h3 {
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            border: 1px solid #333;
+            border-radius: 50px;
+            background-color: #111;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            background-color: #111;
+            color: #ccc;
+            border: 1px solid #333;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .messages-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title h1 {
+                font-size: 2.5rem;
+            }
+
+            .messages-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .messages-stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .filter-options {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .messages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-comments"></i>
+            <span>User Messages</span>
+        </div>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Portfolio
+        </a>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <h1>User Messages</h1>
+        <p>View all messages sent by users through the contact form</p>
+    </section>
+
+    <!-- Messages Container -->
+    <div class="messages-container">
+        <div class="messages-header">
+            <h2>All Received Messages</h2>
+            <div class="messages-stats">
+                <div class="stat">
+                    <div class="stat-number" id="total-messages">0</div>
+                    <div class="stat-label">Total Messages</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="unread-count">0</div>
+                    <div class="stat-label">Unread</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h3>Filter:</h3>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search messages...">
+            </div>
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="unread">Unread</button>
+                <button class="filter-btn" data-filter="read">Read</button>
+            </div>
+        </div>
+
+        <!-- Messages Grid -->
+        <div class="messages-grid" id="messages-grid">
+            <!-- Messages will be displayed here -->
+            <div class="no-messages">
+                <i class="fas fa-inbox"></i>
+                <h3>No Messages Yet</h3>
+                <p>Messages sent through the contact form will appear here.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load and display messages from localStorage
+        document.addEventListener('DOMContentLoaded', function () {
+            loadMessages();
+            updateStats();
+
+            // Add event listeners for search and filter
+            document.getElementById('search-input').addEventListener('input', filterMessages);
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    filterMessages();
+                });
+            });
+        });
+
+        function loadMessages() {
+            const messagesGrid = document.getElementById('messages-grid');
+            const savedMessages = localStorage.getItem('userMessages');
+
+            if (!savedMessages) {
+                messagesGrid.innerHTML = `
+                    <div class="no-messages">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No Messages Yet</h3>
+                        <p>Messages sent through the contact form will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const messages = JSON.parse(savedMessages);
+
+            if (messages.length === 0) {
+                messagesGrid.innerHTML = `
+                    <div class="no-messages">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No Messages Yet</h3>
+                        <p>Messages sent through the contact form will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort messages by date (newest first)
+            messages.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            let messagesHTML = '';
+
+            messages.forEach((msg, index) => {
+                messagesHTML += `
+                    <div class="message-card" data-read="false" data-index="${index}">
+                        <div class="message-header">
+                            <div class="sender-info">
+                                <h3 class="sender-name">${msg.name}</h3>
+                                <p class="sender-email">${msg.email}</p>
+                            </div>
+                            <span class="message-date">${msg.date}</span>
+                        </div>
+                        <div class="message-content">
+                            <p>${msg.message}</p>
+                        </div>
+                        <div class="message-actions">
+                            <button class="action-btn mark-read-btn">
+                                <i class="fas fa-envelope-open"></i> Mark as Read
+                            </button>
+                            <button class="action-btn delete-btn">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            messagesGrid.innerHTML = messagesHTML;
+
+            // Add event listeners to action buttons
+            document.querySelectorAll('.mark-read-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const card = this.closest('.message-card');
+                    card.dataset.read = "true";
+                    this.innerHTML = '<i class="fas fa-check"></i> Marked as Read';
+                    this.style.opacity = '0.7';
+                    this.disabled = true;
+                    updateStats();
+                });
+            });
+
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const card = this.closest('.message-card');
+                    const index = parseInt(card.dataset.index);
+
+                    // Remove from localStorage
+                    const savedMessages = JSON.parse(localStorage.getItem('userMessages'));
+                    savedMessages.splice(index, 1);
+                    localStorage.setItem('userMessages', JSON.stringify(savedMessages));
+
+                    // Remove from UI
+                    card.remove();
+
+                    // Reload if no messages left
+                    if (savedMessages.length === 0) {
+                        loadMessages();
+                    }
+
+                    updateStats();
+                });
+            });
+        }
+
+        function updateStats() {
+            const totalElements = document.querySelectorAll('.message-card').length;
+            const unreadElements = document.querySelectorAll('.message-card[data-read="false"]').length;
+
+            document.getElementById('total-messages').textContent = totalElements;
+            document.getElementById('unread-count').textContent = unreadElements;
+        }
+
+        function filterMessages() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const filter = document.querySelector('.filter-btn.active').dataset.filter;
+
+            document.querySelectorAll('.message-card').forEach(card => {
+                const name = card.querySelector('.sender-name').textContent.toLowerCase();
+                const email = card.querySelector('.sender-email').textContent.toLowerCase();
+                const message = card.querySelector('.message-content').textContent.toLowerCase();
+                const isRead = card.dataset.read === "true";
+
+                const matchesSearch = name.includes(searchTerm) ||
+                    email.includes(searchTerm) ||
+                    message.includes(searchTerm);
+
+                let matchesFilter = true;
+                if (filter === 'read') {
+                    matchesFilter = isRead;
+                } else if (filter === 'unread') {
+                    matchesFilter = !isRead;
+                }
+
+                if (matchesSearch && matchesFilter) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
